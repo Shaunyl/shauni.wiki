@@ -13,7 +13,7 @@ Allow to retrieve a complete report containing statistics for the spaces of the 
 ### Data Export
 Export tables or datasets from databases to files in different formats.
 
-`exp <-tables|-queries>=<list of tables|queries> [-directory=<dir:.>] [-filename=<file:%i-%h_%d_%u>] [-format=<value:tab>] [-parallel=<#workers:1>] [-cluster=<#threads:1>]`
+`exp <-tables>=<list of tables>|<-queries>=<list of queries> [-directory=<dir:.>] [-filename=<file:%i-%h_%d_%u>] [-format=<value:tab>] [-parallel=<#workers:1>] [-cluster=<#threads:1>]`
 
 Only for tab format
 
@@ -24,8 +24,8 @@ Only for csv format
 `[-start=<value:1>] [-end=<value:file.length>] [-delimiter=<value:,>] `
 
 * **parallel**: number of worker that in parallel will export the data
-* **tables**: list of tables to export
-* **queries**: list of queries to export
+* **tables**: list of tables to export (can be used with queries)
+* **queries**: list of queries to export (can be used with tables)
 * **directory**: output directory
 * **filename**: output filename (support wildcards)
 * **format**: format of the exported files (tab or csv)
