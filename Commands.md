@@ -35,4 +35,38 @@ Only for csv format
 * **end**: export to csv up to this line
 * **delimiter**: the column delimiter in a csv file
 
+#### Export Modes
+The are two main export modes: _query_ and _table_.  
+Query mode let you write complex queries whose result set is going to be exported.  
+Table mode let you export full tables.  
 
+Command **queries** syntax is as follows:
+
+`-queries=table1[ alias][,table2[ alias2]]+[(field1,..fieldN)]:filter clauses;+`
+
+Example:
+
+`-queries=dba_users(user_id,username):WHERE profile = 'DEFAULT';dba_registry:WHERE comp_id = 'CONTEXT'`
+
+Command **tables** syntax is as follows:
+
+`-tables=[userX]table1,[userY]table2,..[userZ]tableN`
+
+#### Options
+The option **filename** can be dynamically modified using the following preconfigured wildcards:
+
+* **%t**: name or expression containing the table to export  
+* **%d**: timestamp representing the time where the dumpfile has been generated  
+* **%w**: worker Id (!=0 if parallel > 1)  
+* **%u**: object Id is a incremental id which identifies the object exported by a specific worker  
+* **%n**: thread name denoting the name of the thread or session which is running the task (thread-1 for cluster = 1)  
+
+Example:  
+
+`-filename=%t-%d-n-[%w%u]` could stand for instance for `SYS.DBA_TABLES-030617-1718-thread-1[10].txt`.  
+It means that the worker 1 running in the thread-1 (so the 1° of a possibly longer list..) exported its 1° object called `sys.dba_tables` the `June 3th of 2017 at 17:18`.
+
+#### Export Formats
+Data can be exported in two different formats: _tabular_ and _csv_.  
+Tabular mode export data SQL*Plus-like. You can customize the column width.  
+CSV mode export data in a CSV-like format. You can customize the delimiter and choose the range of line to export.  
