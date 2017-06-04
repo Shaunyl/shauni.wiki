@@ -13,7 +13,7 @@ Allow to retrieve a complete report containing statistics for the spaces of the 
 ### Data Export
 Export tables or datasets from databases to files in different formats.
 
-![exp-shauni-diagram](https://github.com/Shaunyl/shauni/blob/master/exp-shauni-diagram.PNG)
+![exp-shauni-diagram](https://github.com/Shaunyl/shauni/blob/master/exp-shauni.PNG)
 
 The **cluster** parameter specifies how many sessions (connections) should be fired, whilst the **parallel** parameter specifies how many workers (separate threads) should be forked.
 
