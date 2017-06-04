@@ -1,7 +1,9 @@
 ### Tablespace Monitoring
 Allow to retrieve a complete report containing statistics for the spaces of the instance tablespaces.
 
-`montbs [-directory=<dir:.>] [-exclude=<list of tbs>] [-critical=<limit:85>] [-warning=<limit:95] [-undo=<alsoUndo:y>] [-cluster=<#threads:1>]`
+```java
+`montbs [-directory=<val>] [-exclude=<list>] [-critical=<val>] [-warning=<val>] [-undo=<y|n>] [-cluster=<val>]`
+```
 
 * **directory**: report will be generated here
 * **exclude**: list of tablespaces to exclude from the report
@@ -17,15 +19,21 @@ Export tables or datasets from databases to files in different formats.
 
 The **cluster** parameter specifies how many sessions (connections) should be fired, whilst the **parallel** parameter specifies how many workers (separate threads) should be forked.
 
+```java
 `exp <-tables>=<list>|<-queries>=<list> [-directory=<val>] [-filename=<val>] [-format=<val>] [-parallel=<val>] [-cluster=<val>]`
+```
 
 Only for tab format
 
+```java
 `[-C=<value>] N times`
+```
 
 Only for csv format
 
+```java
 `[-start=<value:1>] [-end=<value:file.length>] [-delimiter=<value:,>] `
+```
 
 * **parallel**: number of worker that in parallel will export the data
 * **tables**: list of tables to export (can be used with queries)
@@ -46,16 +54,20 @@ Table mode let you export full tables.
 
 Command **queries** syntax is as follows:
 
+```java
 `-queries=table1[ alias][,table2[ alias2]]+[(field1,..fieldN)]:filter clauses;+`
+```
 
 Example:
 
+```java
 `-queries=dba_users(user_id,username):WHERE profile = 'DEFAULT';dba_registry:WHERE comp_id = 'CONTEXT'`
+```
 
 Command **tables** syntax is as follows:
-
+```java
 `-tables=[userX]table1,[userY]table2,..[userZ]tableN`
-
+```
 #### Options
 The option **filename** can be dynamically modified using the following preconfigured wildcards:
 
