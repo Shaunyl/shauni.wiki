@@ -13,7 +13,11 @@ Allow to retrieve a complete report containing statistics for the spaces of the 
 ### Data Export
 Export tables or datasets from databases to files in different formats.
 
-`exp <-tables>=<list of tables>|<-queries>=<list of queries> [-directory=<dir:.>] [-filename=<file:%i-%h_%d_%u>] [-format=<value:tab>] [-parallel=<#workers:1>] [-cluster=<#threads:1>]`
+![exp-shauni-diagram](https://github.com/Shaunyl/shauni/blob/master/exp-shauni-diagram.PNG)
+
+The **cluster** parameter specifies how many sessions (connections) should be fired, whilst the **parallel** parameter specifies how many workers (separate threads) should be forked.
+
+`exp <-tables>=<list>|<-queries>=<list> [-directory=<val>] [-filename=<val>] [-format=<val>] [-parallel=<val>] [-cluster=<val>]`
 
 Only for tab format
 
