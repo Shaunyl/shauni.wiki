@@ -1,8 +1,38 @@
+## Following is an up to date list of all the supported commands
+The following options are available for **every** command:
+
+* **help** through --help or -h
+  * Prints an help message listing all the available options for the command  
+```java
+Example:  
+-montbs --help
+```
+* **parfile** through -parfile=/path/to/file
+  * External file where to move/add options. Direct options will be merged with parfile options  
+```java
+Example:
+-exp -parfile=shauni.par -directory=out  
+
+### shauni.par ###
+queries=dba_registry:;
+        dba_users(user_id, username, account_status):WHERE profile = 'DEFAULT';
+        v$database:WHERE rownum <= 5
+cluster=1
+parallel=5
+Cusername=30
+Caccount_status=20
+```
+
 ### Tablespace Monitoring
 Allow to retrieve a complete report containing statistics for the spaces of the instance tablespaces.
 
 ```java
-`montbs [-directory=<val>] [-exclude=<list>] [-critical=<val>] [-warning=<val>] [-undo=<y|n>] [-cluster=<val>]`
+montbs [-directory=<val>]
+       [-exclude=<list>]
+       [-critical=<val>]
+       [-warning=<val>]
+       [-undo=<y|n>]
+       [-cluster=<val>]
 ```
 
 * **directory**: report will be generated here
@@ -20,19 +50,26 @@ Export tables or datasets from databases to files in different formats.
 The **cluster** parameter specifies how many sessions (connections) should be fired, whilst the **parallel** parameter specifies how many workers (separate threads) should be forked.
 
 ```java
-`exp <-tables>=<list>|<-queries>=<list> [-directory=<val>] [-filename=<val>] [-format=<val>] [-parallel=<val>] [-cluster=<val>]`
+exp <-tables>=<list>|<-queries>=<list>
+    [-directory=<val>]
+    [-filename=<val>]
+    [-format=<val>]
+    [-parallel=<val>]
+    [-cluster=<val>]
 ```
 
 Only for tab format
 
 ```java
-`[-C=<value>] N times`
+ [-C=<val>]+
 ```
 
 Only for csv format
 
 ```java
-`[-start=<value:1>] [-end=<value:file.length>] [-delimiter=<value:,>] `
+ [-start=<val>]
+ [-end=<val>]
+ [-delimiter=<val>] 
 ```
 
 * **parallel**: number of worker that in parallel will export the data
@@ -55,18 +92,18 @@ Table mode let you export full tables.
 Command **queries** syntax is as follows:
 
 ```java
-`-queries=table1[ alias][,table2[ alias2]]+[(field1,..fieldN)]:filter clauses;+`
+-queries=table1[ alias][,table2[ alias2]]+[(field1,..fieldN)]:filter clauses;+
 ```
 
 Example:
 
 ```java
-`-queries=dba_users(user_id,username):WHERE profile = 'DEFAULT';dba_registry:WHERE comp_id = 'CONTEXT'`
+-queries=dba_users(user_id,username):WHERE profile = 'DEFAULT';dba_registry:WHERE comp_id = 'CONTEXT'
 ```
 
 Command **tables** syntax is as follows:
 ```java
-`-tables=[userX]table1,[userY]table2,..[userZ]tableN`
+-tables=[userX]table1,[userY]table2,..[userZ]tableN
 ```
 #### Options
 The option **filename** can be dynamically modified using the following preconfigured wildcards:
