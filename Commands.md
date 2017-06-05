@@ -57,8 +57,9 @@ Check for criticals:
 
 Check for warnings:
   XE        SYSAUX[670.00]                              93.75%  (41.88)
-```
+
 Job completed successfully 06-Jun-2017 01:02:32
+```
 
 ### Data Export
 Export tables or datasets from databases to files in different formats.
