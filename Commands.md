@@ -33,6 +33,8 @@ montbs [-directory=<val>]
        [-warning=<val>]
        [-undo]
        [-cluster=<val>]
+       [-auto]
+       [-unit=<val>]
 ```
 
 * **directory**: report will be generated here
@@ -41,6 +43,8 @@ montbs [-directory=<val>]
 * **warning**: like critical, but the threashold is lower
 * **undo**: check also for the Undo tablespaces
 * **cluster**: number of thread which will perform the task
+* **auto**: take into account autoextendibility of the datafiles
+* **unit**: unit of size reported (-h: human, -m: megabyte)
 
 Example:
 ```java
