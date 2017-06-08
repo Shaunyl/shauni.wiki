@@ -14,7 +14,7 @@ Example:
 -montbs -cluster=5
 ```
 * **parfile** through `-parfile=/path/to/file`
-  * External file where to move/add options. Direct options will be merged with parfile options  
+  * External file where to move/add options (except from booleans). Direct options will be merged with parfile options  
 ```java
 Example:
 -exp -parfile=shauni.par -directory=out  
