@@ -1,13 +1,19 @@
 ## Following is an up to date list of all the supported commands
 The following options are available for **every** command:
 
-* **help** through --help or -h
+* **help** through `--help or -h`
   * Prints an help message listing all the available options for the command  
 ```java
 Example:  
 -montbs --help
 ```
-* **parfile** through -parfile=/path/to/file
+* **cluster** through `-cluster=value`
+  * Number of thread which will perform the task (max between cores available and urls in multidb.cfg).  Defaults to 1  
+```java
+Example:  
+-montbs -cluster=5
+```
+* **parfile** through `-parfile=/path/to/file`
   * External file where to move/add options. Direct options will be merged with parfile options  
 ```java
 Example:
@@ -32,7 +38,6 @@ montbs [-directory=<val>]
        [-critical=<val>]
        [-warning=<val>]
        [-undo]
-       [-cluster=<val>]
        [-auto]
        [-unit=<val>]
 ```
@@ -42,7 +47,6 @@ montbs [-directory=<val>]
 * **critical**: higher threshold on the percentage of space used
 * **warning**: like critical, but the threashold is lower
 * **undo**: check also for the Undo tablespaces
-* **cluster**: number of thread which will perform the task
 * **auto**: take into account autoextendibility of the datafiles
 * **unit**: unit of size reported (-h: human, -m: megabyte)
 
@@ -83,7 +87,6 @@ exp <-tables>=<list>|<-queries>=<list>
     [-filename=<val>]
     [-format=<val>]
     [-parallel=<val>]
-    [-cluster=<val>]
 ```
 
 Only for tab format
@@ -106,7 +109,6 @@ Only for csv format
 * **directory**: output directory
 * **filename**: output filename (support wildcards)
 * **format**: format of the exported files (tab or csv)
-* **cluster**: number of thread which will perform the task
 * **C**: stands for colformat. Allow you to adjust the width of the multiple columns in a tabular export file
 * **start**: export to csv starting from this line
 * **end**: export to csv up to this line
