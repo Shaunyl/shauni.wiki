@@ -1,5 +1,5 @@
-### **Changelog**  
-**1.0.3**  
+## **Following is a changelog of the major devlopments of Shauni**  
+**1.0.3** _(Not released yet)_  
  Added option _-growing_ to **montbs**  
  Fixed some bugs and code refactored  
  Added local database Apache Derby to store Montbs data (JPA/Hibernate 5 - Spring Data JPA)  
@@ -30,7 +30,7 @@ cluster=2
  Used Chain of Responsability design pattern to cope with the filename building through wildcards. 
  Enhanced parallelism:
  * Introduced a way to run jobs simultaneously on different servers/instances through the parameter **cluster**
- * Added further parallelism to the Export Command through the parameter **parallel**. 
+ * Added further parallelism to the **exp** through the parameter **parallel**. 
  ![exp-shauni-diagram](https://github.com/Shaunyl/shauni/blob/master/exp-shauni.PNG)
  
  Added the property **database.timeout** to specify the timeout of database connections.<br/>
